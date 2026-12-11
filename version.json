@@ -1,10 +1,10 @@
 {
- "v": "20261212n",
+ "v": "20261212x",
  "notes": {
-  "nl": "Pen-balk reageert niet meer op je hand tijdens het schrijven",
-  "en": "Pen bar ignores your palm while writing",
-  "es": "La barra del lápiz ignora la palma al escribir",
-  "de": "Stiftleiste ignoriert die Handfläche beim Schreiben"
+  "nl": "Thema-blokken (Bijbel/Notities) verslepen via het label werkt nu",
+  "en": "Topic blocks can be dragged by their tab label",
+  "es": "Los bloques de tema se pueden arrastrar por su etiqueta",
+  "de": "Themenblöcke lassen sich am Etikett ziehen"
  },
  "log": [
   {
