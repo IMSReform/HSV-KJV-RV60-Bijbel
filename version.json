@@ -1,10 +1,10 @@
 {
- "v": "20261212y",
+ "v": "20261213a",
  "notes": {
-  "nl": "Highlight-balk in studiemodus altijd zichtbaar op het scherm",
-  "en": "Highlight bar always visible in study mode",
-  "es": "La barra de resaltado siempre visible en modo estudio",
-  "de": "Markierleiste im Studienmodus immer sichtbar"
+  "nl": "SDA-commentaar: trefwoorden vet in donkerblauw, vers turquoise",
+  "en": "SDA commentary: key phrases bold dark blue, verse in turquoise",
+  "es": "Comentario ASD: frases clave en negrita azul oscuro, versículo turquesa",
+  "de": "SDA-Kommentar: Stichwörter fett dunkelblau, Vers türkis"
  },
  "log": [
   {
