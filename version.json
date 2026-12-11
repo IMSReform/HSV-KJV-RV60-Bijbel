@@ -1,10 +1,10 @@
 {
- "v": "20261212x",
+ "v": "20261212y",
  "notes": {
-  "nl": "Thema-blokken (Bijbel/Notities) verslepen via het label werkt nu",
-  "en": "Topic blocks can be dragged by their tab label",
-  "es": "Los bloques de tema se pueden arrastrar por su etiqueta",
-  "de": "Themenblöcke lassen sich am Etikett ziehen"
+  "nl": "Highlight-balk in studiemodus altijd zichtbaar op het scherm",
+  "en": "Highlight bar always visible in study mode",
+  "es": "La barra de resaltado siempre visible en modo estudio",
+  "de": "Markierleiste im Studienmodus immer sichtbar"
  },
  "log": [
   {
