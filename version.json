@@ -1,10 +1,10 @@
 {
- "v": "20261213r",
+ "v": "20261213s",
  "notes": {
-  "nl": "EGW-bijbelkommentaar: scanfouten hersteld",
-  "en": "EGW Bible commentary: scan errors fixed",
-  "es": "Comentario EGW: errores de escaneo corregidos",
-  "de": "EGW-Kommentar: Scanfehler korrigiert"
+  "nl": "EGW-bijbelkommentaar: twee scanfouten hersteld",
+  "en": "EGW Bible commentary: two scan errors fixed",
+  "es": "Comentario EGW: dos errores corregidos",
+  "de": "EGW-Kommentar: zwei Scanfehler korrigiert"
  },
  "log": [
   {
