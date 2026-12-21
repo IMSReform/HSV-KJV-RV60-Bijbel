@@ -5162,7 +5162,8 @@ function _xlRun(){
  });
  }catch(er){console.warn('xl',er);}
 }
-function _brand(){var B={en:['IMS','Study Bible'],nl:['ZDA Ref','Studiebijbel'],es:['SMI','Biblia Estudio']}[LANG]||['IMS','Study Bible'];['bn','bs'].forEach(function(p){var x=document.getElementById(p+'1'),y=document.getElementById(p+'2');if(x)x.textContent=B[0];if(y)y.textContent=B[1];});try{document.title=B[0]+' '+B[1];}catch(e){}}
+function _brand(){window._brandFull=function(){var F={en:['IMS SDA Reform Mov.','Study Bible'],nl:['ZDA Reformatie','StudieBijbel'],es:['SMI ASD Mov. Reforma','Biblia de Estudio'],de:['IMS SDA Reform Mov.','Studienbibel']},B=F[typeof LANG!=='undefined'?LANG:'en']||F.en;return B[0]+' '+B[1]};var Fu={en:['IMS SDA Reform Mov.','Study Bible'],nl:['ZDA Reformatie','StudieBijbel'],es:['SMI ASD Mov. Reforma','Biblia de Estudio'],de:['IMS SDA Reform Mov.','Studienbibel']},Sh={en:['IMS','Study Bible'],nl:['ZDA Ref','StudieBijbel'],es:['SMI','Biblia Estudio']},W=window.innerWidth>=760;var B=(W?Fu:Sh)[LANG]||(W?Fu:Sh).en,SB=Fu[LANG]||Fu.en;['bn','bs'].forEach(function(p){var x=document.getElementById(p+'1'),y=document.getElementById(p+'2'),b=p==='bs'?SB:B;if(x)x.textContent=b[0];if(y)y.textContent=b[1];});try{document.title=SB[0]+' '+SB[1];}catch(e){}function _brandCr(){try{var c=document.querySelector('#sd-credits-sec strong');if(c)c.textContent=_brandFull()+' v2.0'}catch(e){}}_brandCr();}
+if(!window._brandRz){window._brandRz=1;window.addEventListener('resize',function(){try{_brand()}catch(e){}});setTimeout(function(){try{_brand()}catch(e){}},1500)}
 function _sdTitles(){var D={en:['Display','AI features','Google Drive'],nl:['Weergave','AI-functies','Google Drive'],es:['Apariencia','Funciones de IA','Google Drive'],de:['Darstellung','KI-Funktionen','Google Drive']}[typeof LANG!=='undefined'?LANG:'en']||['Display','AI features','Google Drive'];['disp','ai','drive'].forEach(function(k,i){var e=document.getElementById('sdgt-'+k);if(e)e.textContent=D[i];});}
 function _gdrLbl(){var e=document.getElementById("gdRevBtn");if(e)e.textContent=_gdrT("btn");}
 function updateNavLabels(){try{_gdrLbl();}catch(e){}try{_sdTitles();}catch(e){}_brand();
@@ -7442,8 +7443,8 @@ function vamSaveEGW(){
 function vamShare(){
  if(!vamTarget)return;
  var ref=_vamRef();
- var txt='\u201C'+vamTarget.txt+'\u201D \u2014 '+ref+' (IMS Study Bible)';
- if(navigator.share)navigator.share({title:'IMS Study Bible',text:txt}).catch(function(){});
+ var txt='\u201C'+vamTarget.txt+'\u201D \u2014 '+ref+' ('+(window._brandFull?_brandFull():'IMS Study Bible')+')';
+ if(navigator.share)navigator.share({title:(window._brandFull?_brandFull():'IMS Study Bible'),text:txt}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toast('Copied!');});
  closeVAM();
 }
@@ -21341,7 +21342,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzs';
+var BUILD='20261215zzzzzzzt';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
