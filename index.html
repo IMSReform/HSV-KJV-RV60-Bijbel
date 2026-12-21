@@ -6163,6 +6163,7 @@ function buildAC(el,vi,bi,ci,txt){
  }
  _rxr(_ar);
  // 1: EGW
+ try{var _xh=mk('div','');panes[1].appendChild(_xh);if(window.egxVerseChips)window.egxVerseChips(bi,ci,vi,_xh)}catch(e){}
  var _egwSrc=((TRANS==='hsv'||TRANS==='sv')&&typeof EGW_NL!=='undefined')?EGW_NL:_egwMerged();var egwTxt=(_egwSrc&&_egwSrc[key])?_egwSrc[key]:'';
  if(egwTxt){
  // Split title from text at "— " separator
@@ -6773,9 +6774,13 @@ function navToRef(ref){
 // ── ESTUDIOS SOBRE CRISTO (Apéndices A–C del Comentario bíblico adventista) ──
 var CRISTO=null,_cristoP=null,_cristoIdx=null,_cristoA=-1,_cristoS=-1,_cristoQ=-1,_cristoHost=null;
 function _cb(){return _cristoHost||ge('cristoBody');}
+function _cx(es,nl){return LANG==='nl'?nl:es;}
+var _cristoLg='';
 function _cristoLoad(){
+ var _lg=LANG==='nl'?'nl':'es';
+ if(_cristoLg!==_lg){CRISTO=null;_cristoP=null;_cristoIdx=null;_cristoLg=_lg;}
  if(CRISTO)return Promise.resolve(CRISTO);
- if(!_cristoP)_cristoP=_fetchJSON('data/egw_cristo.json').then(function(d){
+ if(!_cristoP)_cristoP=_fetchJSON(_lg==='nl'?'data/egw_cristo_nl.json':'data/egw_cristo.json').then(function(d){
   if(!d){_cristoP=null;return null;}
   CRISTO=d.apps||d;_cristoIdx={};
   CRISTO.forEach(function(a,ai){a.sections.forEach(function(sc,si){sc.refs.forEach(function(r){
@@ -6798,16 +6803,16 @@ function _cristoGo(bi,ci,vi){
  setTimeout(function(){var row=ge('vrow-'+vi);if(row)row.scrollIntoView({behavior:'smooth',block:'center'});},300);
 }
 function _cristoChips(bi,ci,vi,host){
- if(LANG!=='es')return;
+ if(LANG!=='es'&&LANG!=='nl')return;
  _cristoLoad().then(function(){
   var L=_cristoIdx&&_cristoIdx[bi+'-'+ci+'-'+vi];if(!L||!L.length)return;
   var box=mk('div','');box.style.cssText='margin-top:14px;border-top:1px solid rgba(34,163,154,.2);padding-top:10px';
   var lb=mk('div','');lb.style.cssText='font-size:10px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px';
-  lb.textContent='Más sobre este tema · Estudios sobre Cristo';box.appendChild(lb);
+  lb.textContent=_cx('Más sobre este tema · Estudios sobre Cristo','Meer over dit onderwerp · Studies over Christus');box.appendChild(lb);
   L.slice(0,6).forEach(function(x){
    var sc=CRISTO[x[0]].sections[x[1]];
    var b=mk('button','');b.style.cssText='display:block;width:100%;text-align:left;font-size:13px;line-height:1.4;color:var(--ink1);background:var(--paper2);border:1px solid var(--paper3);border-radius:12px;padding:9px 12px;margin-bottom:6px;cursor:pointer;font-family:inherit';
-   b.textContent='Apéndice '+CRISTO[x[0]].id+' · '+sc.n+'. '+sc.title;
+   b.textContent=_cx('Apéndice ','Appendix ')+CRISTO[x[0]].id+' · '+sc.n+'. '+sc.title;
    b.onclick=function(e){e.stopPropagation();openCristo(x[0],x[1]);};
    box.appendChild(b);
   });
@@ -6819,29 +6824,29 @@ function renderCristo(){
  var body=_cb();if(!body)return;body.innerHTML='';
  var ttl=ge('cristoTitle');
  if(!CRISTO){
-  var ld=mk('div','');ld.style.cssText='padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px';ld.textContent='Cargando…';body.appendChild(ld);
-  _cristoLoad().then(function(d){if(!d){ld.textContent='No se pudieron cargar los estudios. Revisa tu conexión e inténtalo de nuevo.';return;}renderCristo();});
+  var ld=mk('div','');ld.style.cssText='padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px';ld.textContent=_cx('Cargando…','Laden…');body.appendChild(ld);
+  _cristoLoad().then(function(d){if(!d){ld.textContent=_cx('No se pudieron cargar los estudios. Revisa tu conexión e inténtalo de nuevo.','De studies konden niet worden geladen. Controleer je verbinding en probeer opnieuw.');return;}renderCristo();});
   return;
  }
  if(_cristoA<0||_cristoS<0){
-  if(ttl)ttl.textContent='Estudios sobre Cristo';
+  if(ttl)ttl.textContent=_cx('Estudios sobre Cristo','Studies over Christus');
   var intro=mk('p','');intro.style.cssText='margin:14px 16px 4px;font-size:13px;line-height:1.6;color:var(--ink3)';
-  intro.textContent='Compilación de las declaraciones de Elena G. de White sobre la divinidad de Cristo, su naturaleza en la encarnación y la expiación, de los apéndices del Comentario bíblico adventista. Cada tema se enlaza con versículos relacionados.';
+  intro.textContent=_cx('Compilación de las declaraciones de Elena G. de White sobre la divinidad de Cristo, su naturaleza en la encarnación y la expiación, de los apéndices del Comentario bíblico adventista. Cada tema se enlaza con versículos relacionados.','Samenvatting van de uitspraken van Ellen G. White over de Godheid van Christus, Zijn natuur tijdens de menswording en de verzoening, uit de appendices van het Bijbelcommentaar. Elk onderwerp is gekoppeld aan verwante bijbelverzen.');
   body.appendChild(intro);
   if(_cristoHost&&_cristoIdx){
    var _seen={},_hits=[];
    Object.keys(_cristoIdx).forEach(function(k){var p=k.split('-');if(+p[0]===cmntBi&&+p[1]===cmntCi)_cristoIdx[k].forEach(function(x){var kk=x[0]+':'+x[1];if(!_seen[kk]){_seen[kk]=1;_hits.push(x);}});});
    if(_hits.length){
-    var ch=mk('div','');ch.style.cssText='margin:14px 16px 6px;font-size:11px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.6px';ch.textContent='En este cap\u00edtulo \u00b7 '+locBookName(cmntBi)+' '+(cmntCi+1);body.appendChild(ch);
+    var ch=mk('div','');ch.style.cssText='margin:14px 16px 6px;font-size:11px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.6px';ch.textContent=_cx('En este cap\u00edtulo \u00b7 ','In dit hoofdstuk \u00b7 ')+locBookName(cmntBi)+' '+(cmntCi+1);body.appendChild(ch);
     _hits.forEach(function(x){var sc=CRISTO[x[0]].sections[x[1]];
      var row=mk('div','');row.style.cssText='display:flex;align-items:center;gap:12px;margin:6px 16px;padding:11px 14px;background:rgba(34,163,154,.10);border:1px solid var(--teal2);border-radius:14px;cursor:pointer';
-     var t=mk('span','');t.style.cssText='flex:1;font-size:14px;line-height:1.4;color:var(--ink1)';t.textContent='Ap\u00e9ndice '+CRISTO[x[0]].id+' \u00b7 '+sc.n+'. '+sc.title;row.appendChild(t);
+     var t=mk('span','');t.style.cssText='flex:1;font-size:14px;line-height:1.4;color:var(--ink1)';t.textContent=_cx('Ap\u00e9ndice ','Appendix ')+CRISTO[x[0]].id+' \u00b7 '+sc.n+'. '+sc.title;row.appendChild(t);
      row.onclick=function(){_cristoA=x[0];_cristoS=x[1];renderCristo();_cb().scrollTop=0;try{if(_cristoHost&&_cristoHost.parentNode)_cristoHost.parentNode.scrollTop=0;}catch(e){}};body.appendChild(row);});
    }
   }
   CRISTO.forEach(function(a,ai){
    var h=mk('div','');h.style.cssText='margin:18px 16px 6px;font-size:11px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.6px';
-   h.textContent='Apéndice '+a.id+' · '+a.title;body.appendChild(h);
+   h.textContent=_cx('Apéndice ','Appendix ')+a.id+' · '+a.title;body.appendChild(h);
    var lastPart=null;
    a.sections.forEach(function(sc,si){
     if(sc.part&&sc.part!==lastPart){lastPart=sc.part;var ph=mk('div','');ph.style.cssText='margin:10px 16px 4px;font-size:12px;font-weight:700;color:var(--ink2)';ph.textContent=sc.part;body.appendChild(ph);}
@@ -6858,16 +6863,16 @@ function renderCristo(){
   return;
  }
  var a=CRISTO[_cristoA],sc=a.sections[_cristoS];
- if(ttl)ttl.textContent='Apéndice '+a.id;
+ if(ttl)ttl.textContent=_cx('Apéndice ','Appendix ')+a.id;
  var bar=mk('div','');bar.style.cssText='display:flex;align-items:center;gap:8px;padding:10px 16px 0';
- var back=mk('button','');back.style.cssText='background:var(--paper2);border:1px solid var(--paper3);border-radius:10px;font-size:13px;color:var(--ink2);padding:6px 12px;cursor:pointer;font-family:inherit';back.textContent='‹ Temas';
+ var back=mk('button','');back.style.cssText='background:var(--paper2);border:1px solid var(--paper3);border-radius:10px;font-size:13px;color:var(--ink2);padding:6px 12px;cursor:pointer;font-family:inherit';back.textContent=_cx('‹ Temas','‹ Onderwerpen');
  back.onclick=function(){_cristoA=-1;_cristoS=-1;renderCristo();};
  bar.appendChild(back);body.appendChild(bar);
  var h=mk('h3','');h.style.cssText='margin:14px 16px 4px;font-size:18px;line-height:1.3;color:var(--ink1)';h.textContent=sc.n+'. '+sc.title;body.appendChild(h);
  var sub=mk('div','');sub.style.cssText='margin:0 16px 10px;font-size:11px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.5px';sub.textContent=a.title+(sc.part?' · '+sc.part:'');body.appendChild(sub);
  // verse chips
  var vr=mk('div','');vr.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:0 16px 12px';
- var vl=mk('span','');vl.style.cssText='font-size:11px;color:var(--ink3);align-self:center;margin-right:2px';vl.textContent='Versículos relacionados:';vr.appendChild(vl);
+ var vl=mk('span','');vl.style.cssText='font-size:11px;color:var(--ink3);align-self:center;margin-right:2px';vl.textContent=_cx('Versículos relacionados:','Verwante verzen:');vr.appendChild(vl);
  sc.refs.forEach(function(r){
   var b=mk('button','');b.style.cssText='font-size:12px;font-weight:700;color:var(--teal2);background:transparent;border:1.5px solid var(--teal2);border-radius:16px;padding:3px 10px;cursor:pointer;font-family:inherit';
   b.textContent=_cristoRefLabel(r);b.onclick=function(){_cristoGo(r[0],r[1]-1,r[2]-1);};vr.appendChild(b);
@@ -6888,7 +6893,7 @@ function renderCristo(){
  var nav=mk('div','');nav.style.cssText='display:flex;gap:10px;margin:14px 16px 28px';
  function nb(txt,to){var b=mk('button','');b.style.cssText='flex:1;font-size:13px;font-weight:700;color:var(--teal2);background:var(--paper2);border:1px solid var(--paper3);border-radius:12px;padding:10px;cursor:pointer;font-family:inherit';b.textContent=txt;
   if(!to){b.style.opacity='.35';b.disabled=true;}else b.onclick=function(){_cristoA=to[0];_cristoS=to[1];renderCristo();_cb().scrollTop=0;try{if(_cristoHost&&_cristoHost.parentNode)_cristoHost.parentNode.scrollTop=0;}catch(e){}};nav.appendChild(b);}
- nb('‹ Anterior',pos>0?flat[pos-1]:null);nb('Siguiente ›',pos<flat.length-1?flat[pos+1]:null);
+ nb(_cx('‹ Anterior','‹ Vorige'),pos>0?flat[pos-1]:null);nb(_cx('Siguiente ›','Volgende ›'),pos<flat.length-1?flat[pos+1]:null);
  body.appendChild(nav);
 }
 
@@ -9266,7 +9271,7 @@ function renderSearchResults(){
  html+='<div class="sr-count" style="margin-top:10px">'+_X('In commentaries','En comentarios')+' ('+_srCm.length+')</div>';
  _srCm.forEach(function(r,idx){
  var ref=r.src==='Cristo'?srEsc(r.label):locBookName(r.bi)+' '+(r.ci+1)+':'+(r.vi+1);
- var badge=r.src==='Cristo'?'Cristo':(r.src==='EGW'||r.src.indexOf('EGW')===0?'EGW':(r.src.indexOf('SDABC')===0?(LANG==='es'?'ASD':'SDABC'):_X('Note','Nota')));
+ var badge=r.src==='Cristo'?_cx('Cristo','Christus'):(r.src==='EGW'||r.src.indexOf('EGW')===0?'EGW':(r.src.indexOf('SDABC')===0?(LANG==='es'?'ASD':'SDABC'):_X('Note','Nota')));
  html+='<div class="sr-item" onclick="jumpToSrCm('+idx+')"><div class="sr-ref">'+ref+' <span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;background:rgba(29,158,117,.15);color:var(--teal2);margin-left:4px">'+badge+'</span></div><div class="sr-snip">'+(r.pre?'\u2026':'')+srEsc(r.txt).replace(_cre,function(m){return '<mark>'+m+'</mark>';})+(r.post?'\u2026':'')+'</div></div>';
  });
  }
@@ -12460,11 +12465,17 @@ function initTextSelection(){
  // We debounce 1200ms — fires only after user stops moving for 1.2s.
  // This avoids interfering with handle dragging.
  var _lastSelText='';
+ var _mDown=false;
+ document.addEventListener('mousedown',function(e){if(e.button===0)_mDown=true},true);
+ document.addEventListener('mouseup',function(){if(!_mDown)return;_mDown=false;clearTimeout(_selTimer);
+  _selTimer=setTimeout(function(){try{var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount||!s.toString().trim())return;var t=s.toString().trim(),v=ge('vamp');if(v&&v.classList.contains('on')&&t===_lastSelText)return;_lastSelText=t;handleSel()}catch(e){}},220)},true);
  document.addEventListener('selectionchange',function(){
  if(STRONGS_ON||_spStrSel()) return;
  clearTimeout(_selTimer);
  var sel=window.getSelection();
  if(!sel||sel.isCollapsed||!sel.toString().trim()){_lastSelText='';return;}
+ var _vp=ge('vamp');if(_vp&&_vp.classList.contains('on')&&sel.toString().trim()!==_lastSelText){_vp.classList.remove('on');var _vm=ge('vamp-more');if(_vm)_vm.classList.remove('on');}
+ if(_mDown)return;
  _selTimer=setTimeout(function(){
  try{
  var sel2=window.getSelection();
@@ -13281,7 +13292,7 @@ function cmntGroupOf(src){
  return 'other';
 }
 function cmntGroupLabel(g){
- return {egw:'Ellen G. White Comments',sda:'SDA Bible Commentary',cristo:'Estudios sobre Cristo',note:'My Notes',other:'Other'}[g]||g;
+ return {egw:'Ellen G. White Comments',sda:'SDA Bible Commentary',cristo:_cx('Estudios sobre Cristo','Studies over Christus'),note:'My Notes',other:'Other'}[g]||g;
 }
 
 // ── Commentary search helpers (shared by the main search bar and the Commentary screen) ──
@@ -13330,10 +13341,10 @@ function _cmntHits(q,max){
  if(typeof EGW_NL!=='undefined'&&egwSrc!==EGW_NL&&LANG==='nl')scan('EGW NL',EGW_NL,false);
  if(_cmntEs()){scan('SDABC ES',typeof SDABC_DATA_ES!=='undefined'?SDABC_DATA_ES:null,true);}
  else{scan('SDABC',typeof SDABC_DATA!=='undefined'?SDABC_DATA:null,true);}
- if(LANG==='es'&&CRISTO){CRISTO.forEach(function(a,ai){a.sections.forEach(function(sc,si){sc.quotes.forEach(function(qt,qi){
+ if((LANG==='es'||LANG==='nl')&&CRISTO){CRISTO.forEach(function(a,ai){a.sections.forEach(function(sc,si){sc.quotes.forEach(function(qt,qi){
    var n=_srNorm(qt);if(!words.every(function(w){return n.indexOf(w)>=0;}))return;
    var sn=_cmSnip(qt,words);
-   crHits.push({src:'Cristo',ai:ai,si:si,qi:qi,bi:null,ci:null,vi:null,label:'Apéndice '+a.id+' · '+sc.n+'. '+sc.title,txt:sn.txt,pre:sn.pre,post:sn.post,key:'cr:'+ai+':'+si+':'+qi});
+   crHits.push({src:'Cristo',ai:ai,si:si,qi:qi,bi:null,ci:null,vi:null,label:_cx('Apéndice ','Appendix ')+a.id+' · '+sc.n+'. '+sc.title,txt:sn.txt,pre:sn.pre,post:sn.post,key:'cr:'+ai+':'+si+':'+qi});
   });});});}
  try{Object.keys(settings.notes||{}).forEach(function(key){
   var t=settings.notes[key]||'';var n=_srNorm(t);
@@ -13511,7 +13522,8 @@ function renderCommentary(){
  var cc=ge('cmntSearchCount');if(cc)cc.textContent='';
  var btn=ge('cmntChapBtn');if(btn)btn.textContent=locBookName(cmntBi)+' '+(cmntCi+1);
  var list=ge('cmntList');if(!list)return;list.innerHTML='';
- var _cbtn=ge('csrc-cristo');if(_cbtn)_cbtn.style.display=(LANG==='es')?'':'none';
+ var _cbtn=ge('csrc-cristo');if(_cbtn)_cbtn.style.display=(LANG==='es'||LANG==='nl')?'':'none';
+ if(_cbtn)_cbtn.textContent=_cx('Cristo','Christus');
  if(cmntSource!=='cristo')_cristoHost=null;
  if(cmntSource==='cristo'){
  if(LANG!=='es'){cmntSource='egw';setCmntSource('egw');return;}
@@ -21342,7 +21354,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzx';
+var BUILD='20261215zzzzzzzzb';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25057,6 +25069,7 @@ function egxChip(c,pl){
  return b}
 function egxOpen(k,ci,pi){
  try{if(typeof closeSheet==='function')closeSheet('cmnt')}catch(e){}
+ try{if(typeof closeSheet==='function')closeSheet('vac')}catch(e){}
  setLang(langOf(k));if(isOpen)closeRd();
  load(k,function(){setTimeout(function(){openReader(k,ci,pi,1,'split')},60)})}
 function egxRender(){
@@ -25077,7 +25090,16 @@ function egxRender(){
   per.forEach(function(e){var w=sec(X.v+' '+(e[0]===e[1]?e[0]:e[0]+'\u2013'+e[1]));var seen={};e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;w.appendChild(egxChip(c,false))})});
   try{list.scrollTop=0}catch(e){}
  })}
-function egxTab(){
+var XV={nl:'EGW-boeken (SDA Bijbelcommentaar)',en:'EGW books (SDA Bible Commentary)',es:'Libros EGW (Comentario Bíblico ASD)'};
+window.egxVerseChips=function(bi,ci,vi,host){try{egxLoad(function(){
+  var D=(window.EGWSDA||{})[bi+'-'+ci]||[],v=vi+1,nv=0;try{nv=(getV(bi,ci)||[]).length}catch(e){}if(!nv)D.forEach(function(e){nv=Math.max(nv,e[1])});
+  var seen={},cs=[];D.forEach(function(e){if(e[0]>v||e[1]<v)return;if(e[0]<=2&&e[1]>=Math.max(3,nv*0.8))return;e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;cs.push(c)})});
+  if(!cs.length||!host.isConnected&&!host.parentNode)return;
+  var l=(typeof LANG!=='undefined'&&XV[LANG])?LANG:'en';
+  var h=document.createElement('div');h.style.cssText='font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal2);margin:0 0 4px;font-family:Gilroy,sans-serif';h.textContent=XV[l];host.appendChild(h);
+  var w=document.createElement('div');w.style.cssText='display:flex;flex-wrap:wrap;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';host.appendChild(w);
+  cs.forEach(function(c){w.appendChild(egxChip(c,false))})})}catch(e){}};
+function egxTab(){var _o=document.getElementById('csrc-egx');if(_o)_o.remove();return;
  var tabs=document.getElementById('cmntTabs');if(!tabs)return;
  var b=document.getElementById('csrc-egx');
  if(!b){var sda=document.getElementById('csrc-sda');b=document.createElement('button');b.id='csrc-egx';b.type='button';b.style.cssText='flex:1 0 auto;white-space:nowrap;background:none;border:none;border-bottom:2px solid transparent;color:var(--ink3);padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;margin-bottom:-2px';b.onclick=function(){setCmntSource('egx')};if(sda&&sda.parentNode)sda.parentNode.insertBefore(b,sda.nextSibling);else tabs.appendChild(b)}

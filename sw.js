@@ -76,6 +76,7 @@ var _busy = false;
 function dataList() {
   var l = [], i, groups = ['kjv', 'rvr1960', 'xref', 'sdabc_es', 'intro_es', 'egw_es', 'rv60words', 'kjvwords', 'hsv', 'intro', 'sdabc'];
   l.push('data/egw_cristo.json');
+  l.push('data/egw_cristo_nl.json');
   groups.forEach(function (g) { for (i = 0; i < 66; i++) l.push('data/' + g + '/' + i + '.json'); });
   l.push('data/strongs.json');
   ['data/maps/israel.webp','data/maps/egypt.webp','data/maps/neareast.webp','data/maps/mediterranean.webp','data/egw_gospels.js'].forEach(function (a) { l.unshift(a); });
